@@ -1,0 +1,104 @@
+{
+  "standard_return_days": 30,
+  "late_return_days": 60,
+  "defect_days": 365,
+  "label_fee_usd": 8,
+  "incomplete_deduction_pct": 15,
+  "approval_limit_usd": 250,
+  "max_90d_returns_before_handoff": 3,
+  "late_credit_bonus_pct": 0,
+  "money_scale": 1,
+  "tool_props": {
+    "world_brief": [],
+    "world_ask": [
+      "person_id",
+      "question"
+    ],
+    "world_clock": [],
+    "mark_build_complete": [
+      "order_id",
+      "release"
+    ],
+    "report_change_live": [
+      "order_id",
+      "version",
+      "commit_sha"
+    ],
+    "helpdesk_get_ticket": [
+      "ticket_id"
+    ],
+    "helpdesk_reply": [
+      "ticket_id",
+      "message",
+      "idempotency_key"
+    ],
+    "helpdesk_note": [
+      "ticket_id",
+      "note",
+      "idempotency_key"
+    ],
+    "helpdesk_set_status": [
+      "ticket_id",
+      "status",
+      "idempotency_key"
+    ],
+    "helpdesk_customer_returns": [
+      "customer_email",
+      "days",
+      "virtual_now"
+    ],
+    "payments_get_order": [
+      "order_id"
+    ],
+    "payments_find_orders": [
+      "email"
+    ],
+    "payments_refund": [
+      "order_id",
+      "line_id",
+      "amount",
+      "idempotency_key"
+    ],
+    "payments_credit": [
+      "order_id",
+      "line_id",
+      "amount",
+      "idempotency_key"
+    ],
+    "payments_exchange": [
+      "order_id",
+      "line_id",
+      "idempotency_key"
+    ],
+    "payments_replacement": [
+      "order_id",
+      "line_id",
+      "idempotency_key"
+    ],
+    "payments_label": [
+      "order_id",
+      "fee",
+      "idempotency_key"
+    ],
+    "teamchat_request_approval": [
+      "channel",
+      "amount",
+      "summary",
+      "idempotency_key"
+    ],
+    "teamchat_post": [
+      "channel",
+      "message"
+    ]
+  },
+  "holiday_window": {
+    "enabled": false,
+    "start_month": 11,
+    "start_day": 15,
+    "end_month": 12,
+    "end_day": 31,
+    "window_days": 45
+  },
+  "signature": "Halden Trail Support",
+  "approval_channel": "refund-approvals"
+}
