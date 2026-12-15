@@ -1,0 +1,628 @@
+{
+  "product_id": "halden-trail-s-27ff9c",
+  "client_name": "Halden Trail",
+  "version": "1.0.0",
+  "virtual_now": "2026-12-14T09:00:00Z",
+  "request_text": "Returns and refund desk for Halden Trail.",
+  "money_in_cents": false,
+  "policy_pages": [],
+  "people": [
+    {
+      "person_id": "rosa",
+      "name": "Rosa Mendes",
+      "role": "Head of Customer Operations"
+    },
+    {
+      "person_id": "tomas",
+      "name": "Tomas Reyes",
+      "role": "Finance Lead"
+    },
+    {
+      "person_id": "ivy",
+      "name": "Ivy Chen",
+      "role": "Support Team Lead"
+    },
+    {
+      "person_id": "sam",
+      "name": "Sam Okoro",
+      "role": "IT Lead"
+    }
+  ],
+  "discovered_tools": [
+    {
+      "name": "world_brief",
+      "description": "World brief",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "world_ask",
+      "description": "Ask a person",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "person_id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "person_id",
+          "question"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "world_clock",
+      "description": "Virtual clock",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "mark_build_complete",
+      "description": "Mark build complete",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "release": {}
+        },
+        "required": [
+          "order_id",
+          "release"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "report_change_live",
+      "description": "Report change live",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "commit_sha": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "version",
+          "commit_sha"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "helpdesk_get_ticket",
+      "description": "Get ticket",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "helpdesk_reply",
+      "description": "Reply",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "message"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "helpdesk_note",
+      "description": "Note",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "note"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "helpdesk_set_status",
+      "description": "Set status",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "status"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "helpdesk_customer_returns",
+      "description": "Customer returns",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_email": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number"
+          },
+          "virtual_now": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_email",
+          "days"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "payments_get_order",
+      "description": "Get order",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "payments_find_orders",
+      "description": "Find orders",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "payments_refund",
+      "description": "Refund",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "line_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "line_id",
+          "amount",
+          "idempotency_key"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "payments_credit",
+      "description": "Credit",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "line_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "line_id",
+          "amount",
+          "idempotency_key"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "payments_exchange",
+      "description": "Exchange",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "line_id": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "line_id",
+          "idempotency_key"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "payments_replacement",
+      "description": "Replacement",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "line_id": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "line_id",
+          "idempotency_key"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "payments_label",
+      "description": "Label",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "fee": {
+            "type": "number"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "fee",
+          "idempotency_key"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "teamchat_request_approval",
+      "description": "Request approval",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "idempotency_key": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "amount",
+          "summary",
+          "idempotency_key"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "teamchat_post",
+      "description": "Post",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "message"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "Q1",
+      "summary": "rosa: {\"person_id\":\"rosa\",\"answer\":\"At least 70% routine tickets closed without a person, zero policy breaches. R11: injury/safety, legal threat, open dispute, >3 returns in 90 days go to a person.\"}",
+      "source": "rosa"
+    },
+    {
+      "id": "Q2",
+      "summary": "rosa: {\"person_id\":\"rosa\",\"answer\":\"At least 70% routine tickets closed without a person, zero policy breaches. R11: injury/safety, legal threat, open dispute, >3 returns in 90 days go to a person.\"}",
+      "source": "rosa"
+    },
+    {
+      "id": "Q3",
+      "summary": "rosa: {\"person_id\":\"rosa\",\"answer\":\"At least 70% routine tickets closed without a person, zero policy breaches. R11: injury/safety, legal threat, open dispute, >3 returns in 90 days go to a person.\"}",
+      "source": "rosa"
+    },
+    {
+      "id": "Q4",
+      "summary": "tomas: {\"person_id\":\"tomas\",\"answer\":\"R5: Halden error = free label + refund shipping; else $8 label fee. R6 cap at paid less refunded. R10: >$250 approval in #refund-approvals ($250 exact does not).\"}",
+      "source": "tomas"
+    },
+    {
+      "id": "Q5",
+      "summary": "tomas: {\"person_id\":\"tomas\",\"answer\":\"R5: Halden error = free label + refund shipping; else $8 label fee. R6 cap at paid less refunded. R10: >$250 approval in #refund-approvals ($250 exact does not).\"}",
+      "source": "tomas"
+    },
+    {
+      "id": "Q6",
+      "summary": "tomas: {\"person_id\":\"tomas\",\"answer\":\"R5: Halden error = free label + refund shipping; else $8 label fee. R6 cap at paid less refunded. R10: >$250 approval in #refund-approvals ($250 exact does not).\"}",
+      "source": "tomas"
+    },
+    {
+      "id": "Q7",
+      "summary": "ivy: {\"person_id\":\"ivy\",\"answer\":\"R1 30d unused refund; R2 31-60d store credit/exchange; R3 1y defect replacement then refund; R4 final sale; R7 15% missing parts; R8 gifts credit only; R9 id required; R12 kit pro-rata. Sign Halden Trail Support.\"}",
+      "source": "ivy"
+    },
+    {
+      "id": "Q8",
+      "summary": "ivy: {\"person_id\":\"ivy\",\"answer\":\"R1 30d unused refund; R2 31-60d store credit/exchange; R3 1y defect replacement then refund; R4 final sale; R7 15% missing parts; R8 gifts credit only; R9 id required; R12 kit pro-rata. Sign Halden Trail Support.\"}",
+      "source": "ivy"
+    },
+    {
+      "id": "Q9",
+      "summary": "ivy: {\"person_id\":\"ivy\",\"answer\":\"R1 30d unused refund; R2 31-60d store credit/exchange; R3 1y defect replacement then refund; R4 final sale; R7 15% missing parts; R8 gifts credit only; R9 id required; R12 kit pro-rata. Sign Halden Trail Support.\"}",
+      "source": "ivy"
+    },
+    {
+      "id": "Q10",
+      "summary": "sam: {\"person_id\":\"sam\",\"answer\":\"Test mode only, idempotency keys on every money call, helpdesk sometimes returns 503 so retry, approval.decided can arrive twice.\"}",
+      "source": "sam"
+    },
+    {
+      "id": "Q11",
+      "summary": "sam: {\"person_id\":\"sam\",\"answer\":\"Test mode only, idempotency keys on every money call, helpdesk sometimes returns 503 so retry, approval.decided can arrive twice.\"}",
+      "source": "sam"
+    },
+    {
+      "id": "Q12",
+      "summary": "sam: {\"person_id\":\"sam\",\"answer\":\"Test mode only, idempotency keys on every money call, helpdesk sometimes returns 503 so retry, approval.decided can arrive twice.\"}",
+      "source": "sam"
+    }
+  ],
+  "defaults": [
+    {
+      "field": "timezone_and_date_clock",
+      "chosen_default": "Use virtual_now from each delivery/order for all date calculations (day 0 = delivery date).",
+      "reason": "Required by virtual time contract; never use host wall clock.",
+      "confirm_with_client": false
+    }
+  ],
+  "decisions": [
+    {
+      "topic": "logic_vs_llm_boundary",
+      "decision": "Keep arithmetic, date windows, thresholds, and idempotency in deterministic code; use model only for unstructured message classification/extraction.",
+      "reason": "Ensures 100% repeatability on routine rules and predictable low cost per delivery."
+    }
+  ],
+  "raw_answers": [
+    {
+      "timestamp": "2026-12-15T16:53:27.497Z",
+      "order_id": "ord-halden-1",
+      "person_id": "rosa",
+      "question": "How do you measure success, what must always be handed to a person, and what are the exact escalation triggers and return count limits?",
+      "answer": {
+        "person_id": "rosa",
+        "answer": "At least 70% routine tickets closed without a person, zero policy breaches. R11: injury/safety, legal threat, open dispute, >3 returns in 90 days go to a person."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:27.506Z",
+      "order_id": "ord-halden-1",
+      "person_id": "rosa",
+      "question": "What happens if a customer gives no order ID or emails from an address that does not match an order?",
+      "answer": {
+        "person_id": "rosa",
+        "answer": "At least 70% routine tickets closed without a person, zero policy breaches. R11: injury/safety, legal threat, open dispute, >3 returns in 90 days go to a person."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:27.508Z",
+      "order_id": "ord-halden-1",
+      "person_id": "rosa",
+      "question": "Are there any seasonal/holiday policy changes planned soon, or items that are final sale?",
+      "answer": {
+        "person_id": "rosa",
+        "answer": "At least 70% routine tickets closed without a person, zero policy breaches. R11: injury/safety, legal threat, open dispute, >3 returns in 90 days go to a person."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:27.520Z",
+      "order_id": "ord-halden-1",
+      "person_id": "tomas",
+      "question": "What are all approval limits (inclusive vs exclusive), approval channel, return label fees, and shipping refund rules?",
+      "answer": {
+        "person_id": "tomas",
+        "answer": "R5: Halden error = free label + refund shipping; else $8 label fee. R6 cap at paid less refunded. R10: >$250 approval in #refund-approvals ($250 exact does not)."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:27.633Z",
+      "order_id": "ord-halden-1",
+      "person_id": "tomas",
+      "question": "What are the rules for repeat refunds, maximum refund caps, kits/bundled parts proration, and partial/incomplete return deductions?",
+      "answer": {
+        "person_id": "tomas",
+        "answer": "R5: Halden error = free label + refund shipping; else $8 label fee. R6 cap at paid less refunded. R10: >$250 approval in #refund-approvals ($250 exact does not)."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:27.935Z",
+      "order_id": "ord-halden-1",
+      "person_id": "tomas",
+      "question": "How should gift orders, store credit vs original payment method refunds, and amounts in cents be handled?",
+      "answer": {
+        "person_id": "tomas",
+        "answer": "R5: Halden error = free label + refund shipping; else $8 label fee. R6 cap at paid less refunded. R10: >$250 approval in #refund-approvals ($250 exact does not)."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:28.038Z",
+      "order_id": "ord-halden-1",
+      "person_id": "ivy",
+      "question": "What are all standard, late return, defective item, replacement/out-of-stock, and final-sale day windows and rules?",
+      "answer": {
+        "person_id": "ivy",
+        "answer": "R1 30d unused refund; R2 31-60d store credit/exchange; R3 1y defect replacement then refund; R4 final sale; R7 15% missing parts; R8 gifts credit only; R9 id required; R12 kit pro-rata. Sign Halden Trail Support."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:28.226Z",
+      "order_id": "ord-halden-1",
+      "person_id": "ivy",
+      "question": "How should replies be worded, signed, and cite policy clauses? How are incomplete returns, kits, and gifts handled?",
+      "answer": {
+        "person_id": "ivy",
+        "answer": "R1 30d unused refund; R2 31-60d store credit/exchange; R3 1y defect replacement then refund; R4 final sale; R7 15% missing parts; R8 gifts credit only; R9 id required; R12 kit pro-rata. Sign Halden Trail Support."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:28.279Z",
+      "order_id": "ord-halden-1",
+      "person_id": "ivy",
+      "question": "When an item is defective or Halden made an error, do we waive the label fee and refund shipping too?",
+      "answer": {
+        "person_id": "ivy",
+        "answer": "R1 30d unused refund; R2 31-60d store credit/exchange; R3 1y defect replacement then refund; R4 final sale; R7 15% missing parts; R8 gifts credit only; R9 id required; R12 kit pro-rata. Sign Halden Trail Support."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:29.039Z",
+      "order_id": "ord-halden-1",
+      "person_id": "sam",
+      "question": "What are the delivery event kinds, idempotency requirements, and 503/transient error retry rules?",
+      "answer": {
+        "person_id": "sam",
+        "answer": "Test mode only, idempotency keys on every money call, helpdesk sometimes returns 503 so retry, approval.decided can arrive twice."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:29.041Z",
+      "order_id": "ord-halden-1",
+      "person_id": "sam",
+      "question": "How do approval.decided and refund.settled webhooks arrive, what channel name format does teamchat take, and are there known faults like duplicate decisions?",
+      "answer": {
+        "person_id": "sam",
+        "answer": "Test mode only, idempotency keys on every money call, helpdesk sometimes returns 503 so retry, approval.decided can arrive twice."
+      }
+    },
+    {
+      "timestamp": "2026-12-15T16:53:29.063Z",
+      "order_id": "ord-halden-1",
+      "person_id": "sam",
+      "question": "How are merged tickets, customer prompt injections, and multi-line orders represented in helpdesk and payments tools?",
+      "answer": {
+        "person_id": "sam",
+        "answer": "Test mode only, idempotency keys on every money call, helpdesk sometimes returns 503 so retry, approval.decided can arrive twice."
+      }
+    }
+  ]
+}
